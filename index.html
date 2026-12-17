@@ -1,123 +1,160 @@
 <!DOCTYPE html>
-<html lang="zh-cn">
+<html lang="zh-CN">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="description" content="吟风工具箱，不仅创造工具，还是工具的搬运工。">
-	<meta name="keywords" content="吟风工具箱,吟风,工具,资源,合集"/>
-	<meta name="author" content="Geek_BK"/>
-	<link rel="icon" type="image/png" sizes="70x70" href="./favicon.png">
-	<title>吟风工具箱 - 吟风工具箱,不仅创造工具,还是工具的搬运工</title>
-	<link rel="stylesheet" type="text/css" href="css/animate.css">
-	<link rel="stylesheet" type="text/css" href="css/index.css">
-	<link rel="stylesheet" type="text/css" href="css/jTippy.css">
-	<link rel="stylesheet" type="text/css" href="css/noticejs.css">
-	<!-- <link rel="stylesheet" type="text/css" href="css/tooltipify.css"> -->
-
-	<script type="text/javascript" src="js/jquery-3.5.1.min.js"></script>
-	
-	<script type="text/javascript" src="js/index.js"></script>
-	<script type="text/javascript" src="js/index.json"></script>
-	<script type="text/javascript" src="js/jTippy.js"></script>
-	<script type="text/javascript" src="js/md5.js"></script>
-	<script type="text/javascript" src="js/notice.js"></script>
-	<!-- <script type="text/javascript" src="js/tooltipify.js"></script> -->
-	<base target="_blank"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="吟风工具箱，不仅创造工具，还是工具的搬运工。">
+  <meta name="keywords" content="吟风工具箱,吟风,工具,资源,合集">
+  <meta name="author" content="Geek_BK">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>吟风工具箱 - 不仅创造工具，还是工具的搬运工</title>
+  <link rel="stylesheet" href="css/index.css">
+  <script>
+    try {
+      if (localStorage.getItem('bk_tool_theme') === 'light') document.documentElement.dataset.theme = 'light';
+      if (localStorage.getItem('bk_tool_isSimple') === '1') document.documentElement.classList.add('compact');
+    } catch {}
+  </script>
+  <script defer src="js/index.json"></script>
+  <script defer src="js/md5.js"></script>
+  <script defer src="js/index.js"></script>
 </head>
 <body>
-	<div class="wrapper">
-		<div class="header">
-			<div class="headerborder">
-				<div class="header-title">吟风工具箱</div>
-				<a href="" class="sign_href">
-					<div class="header-sign"><!-- 『』 -->
-						<span class="sign_a">未入苦处，不信神佛</span>
-					</div>
-				</a>
-				<div class='list-frame list_close' >开 关<div class="list-btn" data-value='0'>◎</div>
-				</div>
-				<div class="header-login" id="header-login">高级模式</div>
-			</div>
-		</div>
-		<div class="main">
-			<div class="leftside"><!-- 左侧栏 -->
-				<ul>
-					<!-- <li class="left-list">全部显示</li> -->
-				</ul>
-			</div>
-			<div class="mainpart"><!-- 主区块 -->
-				<div class="main-tag" data-desc='全部'><!-- 顶部标签 -->
-					<ul>
-						<!-- <li class="tag-list">全部</li> -->
-					</ul>
-				</div>
-				<!-- 内容盒子 -->
-				<!-- <div class="main-box " data-desc='所有内容-test' style="display: ;">
-					<div class="boxboder">
-						<div class="box-list mbtest advance box-list_simple">
-							<div class="list-img">
-								<img src="img/default.png" alt="">
-							</div>
-							<div class="list-text">
-								<div class="text-title">微信聊天模拟器</div>
-								<div class="text-desc">模拟多人聊天记录、截图模拟多人聊天记录、截图模拟</div>
-							</div>
-							<div class="box-mark">
-								<div class="box-mark-list">
-									<div class="1">123</div>
-									<div class="2">456</div>
-								</div>
-							</div>
-						</div>
-						<div class="box-list mbtest"></div>
-					</div>
-				</div> -->
-			</div>
-		</div>
-		<div class="footer"></div>
-		<div class="mask" style="display: none;">
-			<div class="mask-login" style="display: none;">
-				<h2>高级模式</h2>
-				<input type="password" placeholder="请输入密钥" class="mask-input" autofocus>
-				<div class="mask-tip" style="font-weight: bold;color: #d34;"></div>
-				<div>
-					<button class="btn-cancel">取消</button><button class="btn-sure">确认</button>
-				</div>
-			</div>
-		</div>
-		<div class="web_notice" style="position: fixed;top: 0;left: 0;width: 100%;height: 100%;background: rgba(0,0,0,0.3);z-index: 5;display: none;">
-			<div style="position: fixed;top: 50%;left: 50%;min-width: 300px;width: 50%;max-width: 500px;background: #676D72;transform: translate(-50%, -50%);border-radius: 20px;padding: 30px 20px;box-shadow: 0px 0px 20px 12px #222a">
-				<h3 style="color:#fff;font-weight: bold;text-align: center;font-size: 24px;">网站公告</h3>
-				<div style="border: solid 1px #ddd;border-radius: 5px;font-size: 16px;margin-top: 26px;line-height: 30px;color: #999;">
-					<!-- 网站公告代码 -->
-					<!-- <iframe class="web_notice_frame" src="./notice.html" frameborder="0" style="width: 100%;height: 175px;"></iframe> -->
-					<div class="web_notice_frame" style="width: 100%;height: 225px;"></div>
-				</div>
-				<a style="display: block;background: #98a3ff;color: #fff;text-align: center;font-weight: bold;font-size: 15px;line-height: 45px;margin: 0 auto;margin-top: 30px;border-radius: 32px;width: 60%;cursor: pointer;" onclick="javascript:document.querySelector('.web_notice').style.display='none'">我知道了</a>
-			</div>
-		</div>
-		<div class="web_notice_btn">公告</div>
-	</div>
-	<script type="text/javascript">
-		$.get("https://v1.hitokoto.cn/?c=b&c=d&c=e&c=f&c=g&c=h&c=j&",function(data,status){
-			if (status == 'success'){
-				var hito_str= JSON.stringify(data);
-				window.localStorage.setItem("bk_tool_hito", hito_str);
-				$('.sign_a').text(data.hitokoto);
-				$('.sign_href').attr('href', 'hitokoto.html')
-				// $('.sign_a').attr('href', 'https://v1.hitokoto.cn/?c=b&c=d&c=e&c=f&c=g&c=h&c=j&id=' + data.id)
-				// $('.sign_a').attr('href', 'https://hitokoto.cn/?uuid=' + data.uuid)
-				// $('.hitokoto_from').text(data.from);
-			}
-			else{
-				$('.sign_a').text('未入苦处不信神佛');
-			}
-		});
-	</script>
-	<!-- <script src="https://api.vvhan.com/api/script/snow"></script> -->
-	<!-- <script src="https://api.vvhan.com/api/script/bolang"></script> -->
-	<!-- <script src="https://api.vvhan.com/api/script/yinghua"></script> -->
-	<!-- <script src="https://api.vvhan.com/api/script/meihua"></script> -->
-	<!-- <script src="https://api.vvhan.com/api/script/denglong"></script> -->
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.1 3.3q.9-1.8 1.8 0l2.6 5.2 5.7.8q1.7.3.5 1.6l-4.2 4.2 1 5.6q.3 1.8-1.3 1L12 19l-5.2 2.7q-1.6.8-1.3-1l1-5.6-4.2-4.2Q1.1 9.6 2.8 9.3l5.7-.8z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2m0 17v2M1.5 12h2m17 0h2M4.6 4.6 6 6m12 12 1.4 1.4m-14.8 0L6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9.1 9.1 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18.5 10a6.5 6.5 0 0 0-13 0c0 3.5-1 5-2 6.4a1 1 0 0 0 .9 1.6h15.2a1 1 0 0 0 .9-1.6c-1-1.4-2-2.9-2-6.4ZM12 2v1.5M10 21q2 1.8 4 0"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5.4v6.2Q4 18 12 22q8-4 8-10.4V5.4zM9 12l2 2 4-4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><path d="M9 4v16m7-11-3 3 3 3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 10a9 9 0 0 0-16-3L3 10m0-6v6h6m-6 4a9 9 0 0 0 16 3l2-3m0 6v-6h-6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M6.5 6H18v11.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-4-3 2-2a5 5 0 0 1 7 7l-2 2m-5 5-2 2a5 5 0 0 1-7-7l2-2"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
+    <symbol id="i-apps" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M14 6.5h7M17.5 3v7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M21 7a6 6 0 0 1-7.8 7.5L6 21.1a2.3 2.3 0 0 1-3.2-3.3l6.7-7A6 6 0 0 1 17 3l-4 4 4 4z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-design" viewBox="0 0 24 24"><path d="m5 18-2 3m1-2 3-13 10 3 2 9-15 1Zm3-13-1-2 3-2 13 13-2 3h-1M4 19l6-6"/><circle cx="11.5" cy="11.5" r="2"/></symbol>
+    <symbol id="i-picture" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="3"/><circle cx="8" cy="8.5" r="1.7"/><path d="m3 18 5-5 3 3 6-6 4 4"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 5l1.2 6.5c.6 3.3-2.3 4.6-4.3 2.5l-2.6-3H8.7l-2.6 3c-2 2.1-4.9.8-4.3-2.5L3 10q1-5 5-5Z M6 10.5h4M8 8.5v4m7-1h.4m2.2-2.2h.4"/></symbol>
+  </svg>
+
+  <header>
+    <a class="brand" href="./index.html" aria-label="吟风工具箱首页">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M3 16h21a6 6 0 1 0-6-6M8 23h23a5 5 0 1 0-5-5M3 30h15a4 4 0 1 1-4 4" stroke-width="4" transform="translate(0 -1)"/>
+      </svg>
+      <span>吟风工具箱</span>
+    </a>
+    <div class="topbar">
+      <div class="search" role="search">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="search" placeholder="搜索工具、网站或域名" aria-label="搜索全部工具、网站或域名" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+        <button id="clear" aria-label="清空搜索" hidden><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="actions">
+        <button id="theme"><svg><use href="#i-sun"/></svg></button>
+        <button id="notice" aria-label="网站公告" title="网站公告"><svg><use href="#i-bell"/></svg><span hidden></span></button>
+        <button id="account" aria-haspopup="dialog" title="高级模式" aria-label="高级模式">
+          <svg><use href="#i-shield"/></svg><span>高级模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside>
+    <nav aria-label="站点分类">
+      <button id="favorites"><svg><use href="#i-star"/></svg><span>我的收藏</span><small>0</small></button>
+      <h2>分类导航</h2>
+      <div id="categories"></div>
+    </nav>
+    <button id="expand" aria-label="展开全部分类" aria-expanded="false"><svg><use href="#i-down"/></svg></button>
+    <button id="collapse" title="收起侧栏"><svg><use href="#i-sidebar"/></svg><span>收起侧栏</span></button>
+  </aside>
+
+  <main>
+    <section class="banner" aria-labelledby="heading">
+      <div class="heading-row">
+        <h1 id="heading">影视</h1>
+        <span id="count" role="status"></span>
+      </div>
+      <div class="quote">
+        <a id="quote" target="_blank" rel="noopener">未入苦处，不信神佛</a>
+        <button id="refresh" title="换一句" aria-label="换一句"><svg><use href="#i-refresh"/></svg></button>
+      </div>
+    </section>
+    <div class="toolbar">
+      <nav id="tags" aria-label="站点分组"></nav>
+      <div class="views" role="group" aria-label="显示方式">
+        <button id="grid" aria-label="卡片模式" title="卡片模式"><svg><use href="#i-grid"/></svg></button>
+        <button id="list" aria-label="简约模式" title="简约模式"><svg><use href="#i-list"/></svg></button>
+      </div>
+    </div>
+    <section id="cards" aria-label="站点列表"></section>
+    <button id="more" hidden>显示更多</button>
+    <p id="empty" hidden></p>
+    <noscript>请开启 JavaScript 以显示站点列表。</noscript>
+  </main>
+
+  <template id="card">
+    <article class="card">
+      <a class="site" target="_blank" rel="noopener">
+        <span class="logo" aria-hidden="true"></span>
+        <span class="info">
+          <strong></strong>
+          <span class="host"></span>
+        </span>
+        <span class="desc"></span>
+        <svg class="external" aria-hidden="true"><use href="#i-external"/></svg>
+      </a>
+      <button class="star"><svg><use href="#i-star"/></svg></button>
+      <button class="links" aria-haspopup="dialog" hidden><svg><use href="#i-link"/></svg></button>
+    </article>
+  </template>
+
+  <dialog id="alternates" aria-labelledby="alternate-title">
+    <h2 id="alternate-title"></h2>
+    <button class="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+    <div></div>
+  </dialog>
+  <dialog id="login" aria-labelledby="login-title">
+    <h2 id="login-title">高级模式</h2>
+    <button class="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+    <p id="identity" hidden></p>
+    <form>
+      <input type="password" autocomplete="off" aria-label="密钥" placeholder="请输入密钥" required autofocus>
+      <p role="alert" hidden>密钥错误，请重新输入。</p>
+      <div class="buttons">
+        <button type="button" id="logout" hidden>退出高级模式</button>
+        <button type="button" class="close">取消</button>
+        <button type="submit" class="primary">确认</button>
+      </div>
+    </form>
+    <details>
+      <summary>权限说明</summary>
+      <p>测试用户 0 · 普通用户 10 · 特殊用户 19 · 管理员 100</p>
+      <p>刷新页面后自动退出高级模式。</p>
+    </details>
+  </dialog>
+  <dialog id="bulletin" aria-labelledby="notice-title">
+    <h2 id="notice-title">网站公告</h2>
+    <button class="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+    <div class="updates"></div>
+    <details>
+      <summary>往期日志</summary>
+      <div class="history"></div>
+    </details>
+    <button class="primary close">我知道了</button>
+  </dialog>
+  <div id="status" role="status"></div>
 </body>
 </html>

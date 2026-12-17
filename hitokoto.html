@@ -1,62 +1,44 @@
 <!DOCTYPE html>
-<html lang="zh-cn">
-
+<html lang="zh-CN">
 <head>
-	<meta charset="UTF-8">
-	<link rel="icon" type="image/png" sizes="128x128" href="favicon.ico">
-	<title>Hitokoto Message</title>
-	<!-- <script type="text/javascript" src="js/jquery-3.5.1.js"></script> -->
-	<base target="_self" />
-	<style type="text/css">
-		body{
-			background: #3e444a;
-			color: #eee;
-		}
-		.hito_main {
-			position: absolute;
-			left: 50%;
-			top: 50%;
-			transform: translate(-50%, -50%);
-			height: auto;
-			width: 70vw;
-			border: #666 solid 2px;
-			text-align: left;
-			font-size: 3vh;
-		}
-	</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <title>一言 · 吟风工具箱</title>
+  <link rel="stylesheet" href="css/index.css">
+  <style>
+    body { max-width: 700px; margin: 0 auto; padding: clamp(24px, 10vh, 100px) 18px; }
+    a, summary { color: var(--accent); }
+    article { margin: 24px 0; padding: clamp(18px, 5vw, 36px); border-radius: 16px; background: var(--card); }
+    blockquote { margin: 0; font-size: clamp(18px, 4vw, 26px); line-height: 1.8; }
+    p { margin-top: 18px; color: var(--soft); text-align: right; }
+    pre { white-space: pre-wrap; font: 14px/1.7 monospace; color: var(--soft); }
+    article, pre { overflow-wrap: anywhere; }
+  </style>
 </head>
-
 <body>
-	<div class="hito_main">
-		<pre style="word-wrap: break-word; white-space: pre-wrap;" id="hito_str"></pre>
-	</div>
-	<script type="text/javascript">
-		function escapeHtml(str) {
-			// 转换方法，防止被渲染为html
-			var escape_list = ['&', '<', '>', '"', "'"]
-			var replace_list = ['&amp;', '&lt;', '&gt;', '&quot;', '&#39;']
-			return str.replace(/[&<"']/g, function (match) {
-				return replace_list[escape_list.indexOf(match)]
-				// switch (match) {
-				//     case '&':
-				//         return '&amp;';
-				//     case '<':
-				//         return '&lt;';
-				//     case '>':
-				//         return '&gt;';
-				//     case '"':
-				//         return '&quot;';
-				//     case "'":
-				//         return '&#39;';
-				//     default:
-				//         return match;
-				// }
-			});
-		}
-		document.getElementById('hito_str').innerHTML = escapeHtml(JSON.stringify(JSON.parse(localStorage.getItem('bk_tool_hito')), null, 4));
-	</script>
-	<script src="https://api.vvhan.com/api/script/bolang"></script>
-	<script src="https://api.vvhan.com/api/script/snow"></script>
+  <a href="index.html">← 吟风工具箱</a>
+  <article>
+    <blockquote>暂无语录，请返回工具箱换一句。</blockquote>
+    <p hidden></p>
+  </article>
+  <details hidden>
+    <summary>查看原始数据</summary>
+    <pre id="hito_str"></pre>
+  </details>
+  <script>
+    try {
+      if (localStorage.getItem('bk_tool_theme') === 'light') document.documentElement.dataset.theme = 'light';
+      const data = JSON.parse(localStorage.getItem('bk_tool_hito'));
+      if (data?.hitokoto) {
+        document.querySelector('blockquote').textContent = data.hitokoto;
+        const source = document.querySelector('p');
+        source.textContent = [data.from_who, data.from].filter(Boolean).join(' · ');
+        source.hidden = !source.textContent;
+        document.getElementById('hito_str').textContent = JSON.stringify(data, null, 2);
+        document.querySelector('details').hidden = false;
+      }
+    } catch {}
+  </script>
 </body>
-
 </html>
